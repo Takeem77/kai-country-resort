@@ -1,0 +1,3689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kai Country Resort — Restaurant</title>
+
+    <!-- ====== Fonts ====== -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- ====== Font Awesome ====== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ============================================================
+           CSS VARIABLES – Green & Gold Theme
+           ============================================================ */
+        :root {
+            --bg-body: #e8dfd4;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --bg-section-alt: rgba(220, 210, 195, 0.3);
+            --text-primary: #000000;
+            --text-secondary: #1a1a1a;
+            --text-muted: rgba(0, 0, 0, 0.65);
+            --text-inverse: #ffffff;
+            --border-color: rgba(46, 125, 50, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.06);
+            --gold: #2E7D32;
+            --gold-dark: #1B5E20;
+            --gold-accent: #b8955a;
+            --gold-accent-dark: #a07d4a;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1da851;
+            --nav-bg: rgba(232, 223, 212, 0.92);
+            --footer-bg: #dcd0c2;
+            --hero-overlay: rgba(0, 0, 0, 0.35);
+            --badge-bg: rgba(46, 125, 50, 0.15);
+            --input-bg: rgba(255, 255, 255, 0.8);
+            --input-border: rgba(46, 125, 50, 0.15);
+            --input-text: #000000;
+            --input-placeholder: rgba(0, 0, 0, 0.4);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --stat-bg: rgba(255, 255, 255, 0.7);
+            --feature-bg: rgba(255, 255, 255, 0.55);
+            --location-bg: rgba(255, 255, 255, 0.55);
+            --fw-body: 500;
+            --fw-heading: 700;
+            --fw-sub: 600;
+            --fs-base: 1.1rem;
+            --fs-lg: 1.3rem;
+            --fs-xl: 3.2rem;
+            --fs-2xl: 4.8rem;
+            --modal-overlay: rgba(0, 0, 0, 0.6);
+            --btn-radius: 8px;
+            --header-height: 64px;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f1a24;
+            --bg-card: rgba(15, 26, 36, 0.5);
+            --bg-section-alt: rgba(26, 47, 64, 0.5);
+            --text-primary: #f5efe6;
+            --text-secondary: rgba(245, 239, 230, 0.9);
+            --text-muted: rgba(245, 239, 230, 0.65);
+            --text-inverse: #0f1a24;
+            --border-color: rgba(76, 175, 80, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --gold: #4CAF50;
+            --gold-dark: #2E7D32;
+            --gold-accent: #c9a96e;
+            --gold-accent-dark: #b8955a;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1da851;
+            --nav-bg: rgba(15, 26, 36, 0.92);
+            --footer-bg: rgba(10, 18, 28, 0.95);
+            --hero-overlay: rgba(15, 26, 36, 0.6);
+            --badge-bg: rgba(76, 175, 80, 0.15);
+            --input-bg: rgba(255, 255, 255, 0.08);
+            --input-border: rgba(76, 175, 80, 0.2);
+            --input-text: #f5efe6;
+            --input-placeholder: rgba(245, 239, 230, 0.4);
+            --card-bg: rgba(15, 26, 36, 0.5);
+            --stat-bg: rgba(15, 26, 36, 0.65);
+            --feature-bg: rgba(15, 26, 36, 0.4);
+            --location-bg: rgba(15, 26, 36, 0.4);
+            --fw-body: 300;
+            --fw-heading: 700;
+            --fw-sub: 400;
+            --fs-base: 1rem;
+            --fs-lg: 1.2rem;
+            --fs-xl: 2.8rem;
+            --fs-2xl: 4rem;
+            --modal-overlay: rgba(0, 0, 0, 0.7);
+            --btn-radius: 8px;
+            --header-height: 64px;
+        }
+
+        /* ============================================================
+           SHARP EDGES – overridden for buttons
+           ============================================================ */
+        * {
+            border-radius: 0 !important;
+        }
+
+        /* Buttons get rounded corners */
+        .btn,
+        .btn-primary,
+        .btn-whatsapp,
+        .btn-submit,
+        .btn-cancel,
+        .btn-booking,
+        .slider-arrows,
+        .theme-toggle,
+        .modal-close,
+        .modal-actions .btn,
+        .contact-socials a,
+        .footer-socials a,
+        .auth-btn,
+        .whatsapp-float {
+            border-radius: var(--btn-radius) !important;
+        }
+
+        /* ============================================================
+           3D ROTATING LOGO
+           ============================================================ */
+        @keyframes spin3d {
+            0% {
+                transform: perspective(800px) rotateY(0deg);
+            }
+            100% {
+                transform: perspective(800px) rotateY(360deg);
+            }
+        }
+
+        .logo a .logo-wrapper {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: var(--btn-radius) !important;
+            overflow: visible !important;
+            flex-shrink: 0;
+        }
+
+        .logo a .logo-wrapper img {
+            display: block;
+            height: 32px;
+            width: auto;
+            animation: spin3d 8s linear infinite;
+            will-change: transform;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== Floating WhatsApp Button ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(180deg, var(--whatsapp-dark) 0%, var(--whatsapp) 100%);
+            color: #fff;
+            border-radius: 50% !important;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: pulse-whatsapp 2s infinite;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.12) translateY(-4px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+            animation: none;
+            background: linear-gradient(180deg, #179a46 0%, var(--whatsapp-dark) 100%);
+        }
+
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .whatsapp-float .tooltip {
+            position: absolute;
+            left: 72px;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            border-radius: var(--btn-radius) !important;
+        }
+
+        .whatsapp-float:hover .tooltip {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+                bottom: 20px;
+                left: 20px;
+            }
+            .whatsapp-float .tooltip {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .whatsapp-float {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+                bottom: 16px;
+                left: 16px;
+            }
+        }
+
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+            font-weight: var(--fw-body);
+            font-size: var(--fs-base);
+            padding-top: var(--header-height);
+        }
+
+        body {
+            opacity: 0;
+            animation: pageFadeIn 1s ease forwards;
+        }
+        @keyframes pageFadeIn {
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+        .section-alt {
+            background: var(--bg-section-alt);
+            backdrop-filter: blur(4px);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: var(--badge-bg);
+            padding: 4px 16px;
+            margin-bottom: 12px;
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: var(--fs-xl);
+            font-weight: var(--fw-heading);
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+        .section-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: var(--fs-lg);
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        /* ============================================================
+           BUTTONS – Gradient style
+           ============================================================ */
+        .btn {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 10px 28px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            text-align: center;
+            color: #ffffff;
+            background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold) 100%);
+            box-shadow: 0 2px 12px rgba(27, 94, 32, 0.25);
+            border-radius: var(--btn-radius) !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 28px rgba(27, 94, 32, 0.35);
+            background: linear-gradient(180deg, #1a5a1e 0%, var(--gold-dark) 100%);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Auth button in header */
+        .auth-btn {
+            padding: 6px 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #ffffff;
+            background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold) 100%);
+            border: none !important;
+            box-shadow: 0 2px 12px rgba(27, 94, 32, 0.25);
+            border-radius: var(--btn-radius) !important;
+            -webkit-tap-highlight-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .auth-btn:hover {
+            background: linear-gradient(180deg, #1a5a1e 0%, var(--gold-dark) 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(27, 94, 32, 0.3);
+        }
+        .auth-btn.logout-btn {
+            background: linear-gradient(180deg, #8B0000 0%, #b71c1c 100%);
+        }
+        .auth-btn.logout-btn:hover {
+            background: linear-gradient(180deg, #6d0000 0%, #8B0000 100%);
+        }
+
+        .user-greeting {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-greeting .user-name {
+            font-weight: 600;
+            color: var(--gold);
+        }
+        .user-greeting.show {
+            display: inline-flex;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(180deg, var(--whatsapp-dark) 0%, var(--whatsapp) 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 2px 12px rgba(37, 211, 102, 0.25);
+        }
+        .btn-whatsapp:hover {
+            background: linear-gradient(180deg, #179a46 0%, var(--whatsapp-dark) 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-cancel {
+            background: transparent !important;
+            color: var(--text-muted) !important;
+            border: 2px solid var(--border-color) !important;
+            box-shadow: none !important;
+        }
+        .btn-cancel:hover {
+            background: var(--border-color) !important;
+            color: var(--text-primary) !important;
+            transform: translateY(-2px);
+            box-shadow: none !important;
+        }
+
+        .btn-submit {
+            background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold) 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 2px 12px rgba(27, 94, 32, 0.25);
+        }
+        .btn-submit:hover {
+            background: linear-gradient(180deg, #1a5a1e 0%, var(--gold-dark) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(27, 94, 32, 0.35);
+        }
+
+        .btn-booking {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 8px 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #ffffff;
+            background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold) 100%);
+            border: none !important;
+            box-shadow: 0 2px 12px rgba(27, 94, 32, 0.25);
+            border-radius: var(--btn-radius) !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-booking:hover {
+            background: linear-gradient(180deg, #1a5a1e 0%, var(--gold-dark) 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 28px rgba(27, 94, 32, 0.35);
+        }
+        .btn-booking i {
+            margin-right: 0;
+        }
+
+        .slider-arrows {
+            width: 52px;
+            height: 52px;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--btn-radius) !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slider-arrows:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--btn-radius) !important;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        [data-theme="dark"] .theme-toggle {
+            color: #f5efe6;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+        }
+        .theme-toggle .fa-moon { display: inline; }
+        .theme-toggle .fa-sun { display: none; }
+        [data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+        [data-theme="dark"] .theme-toggle .fa-sun { display: inline; }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+            padding: 4px;
+            border-radius: var(--btn-radius) !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .modal-close:hover {
+            color: var(--text-primary);
+            transform: rotate(90deg);
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        /* ============================================================
+           HEADER – FIXED GLASSMORPHISM (from accommodation page)
+           ============================================================ */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 12px 0;
+            transition: background 0.4s ease, box-shadow 0.4s ease;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            pointer-events: auto;
+        }
+
+        /* Glass shimmer overlay */
+        .site-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.30) 0%,
+                    transparent 35%,
+                    transparent 65%,
+                    rgba(255, 255, 255, 0.06) 100%);
+            border-radius: 0 !important;
+        }
+
+        /* Subtle shadow glow */
+        .site-header::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 10%;
+            width: 80%;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.10) 0%, transparent 70%);
+            filter: blur(12px);
+            z-index: -1;
+            pointer-events: none;
+            border-radius: 50% !important;
+            transition: all 0.4s ease;
+        }
+
+        .site-header:hover {
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.10);
+        }
+
+        .site-header:hover::after {
+            bottom: -16px;
+            width: 70%;
+            opacity: 0.7;
+            filter: blur(14px);
+        }
+
+        [data-theme="dark"] .site-header {
+            background: rgba(15, 26, 36, 0.55);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+        [data-theme="dark"] .site-header::before {
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.06) 0%,
+                    transparent 35%,
+                    transparent 65%,
+                    rgba(255, 255, 255, 0.02) 100%);
+        }
+        [data-theme="dark"] .site-header::after {
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.30) 0%, transparent 70%);
+        }
+        [data-theme="dark"] .site-header:hover {
+            background: rgba(15, 26, 36, 0.65);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.35);
+        }
+
+        .site-header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .site-header .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        .site-header a,
+        .site-header button {
+            pointer-events: auto !important;
+            cursor: pointer;
+            position: relative;
+            z-index: 5;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: var(--fw-heading);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            flex-shrink: 0;
+        }
+        [data-theme="dark"] .logo a {
+            color: #f5efe6;
+        }
+        .logo a .logo-wrapper {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: var(--btn-radius) !important;
+        }
+        .logo a img {
+            height: 32px;
+            width: auto;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .logo-text span {
+            color: var(--gold);
+            transition: color 0.3s ease;
+        }
+        .logo-text .tagline {
+            font-size: 0.45rem;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        .main-nav {
+            position: relative;
+            z-index: 20;
+            pointer-events: auto;
+        }
+        .main-nav ul {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            list-style: none;
+        }
+        .main-nav a {
+            color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 25;
+        }
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--text-primary);
+        }
+        [data-theme="dark"] .main-nav a {
+            color: rgba(245, 239, 230, 0.8);
+            font-weight: 400;
+        }
+        [data-theme="dark"] .main-nav a:hover,
+        [data-theme="dark"] .main-nav a.active {
+            color: #f5efe6;
+        }
+        .main-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            transition: background 0.3s ease;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            flex-shrink: 0;
+            pointer-events: auto;
+            z-index: 30;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            border-radius: 2px !important;
+        }
+        [data-theme="dark"] .nav-toggle span {
+            background: #f5efe6;
+        }
+        .nav-toggle.open span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        .nav-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.open span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            pointer-events: auto;
+            z-index: 20;
+        }
+
+        /* ===== Hero Slider ===== */
+        .hero-slider-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 80px 0 60px;
+            overflow: hidden;
+            background: var(--hero-overlay);
+            margin-top: calc(-1 * var(--header-height));
+            padding-top: calc(var(--header-height) + 60px);
+        }
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .hero-slider .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            transform: scale(1.05);
+        }
+        .hero-slider .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .hero-slider .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--hero-overlay);
+            z-index: 1;
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 14px;
+        }
+        .slider-dots .dot {
+            width: 14px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50% !important;
+        }
+        .slider-dots .dot.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: scale(1.2);
+        }
+        .slider-dots .dot:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+        }
+        .slider-arrows.prev {
+            left: 24px;
+        }
+        .slider-arrows.next {
+            right: 24px;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            max-width: 700px;
+            animation: fadeUp 1.2s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-content .section-tag {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--gold);
+            border: none;
+        }
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: var(--fs-2xl);
+            font-weight: var(--fw-heading);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: #ffffff;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+        }
+        .hero-content h1 .highlight {
+            color: var(--gold);
+            font-style: italic;
+        }
+        .hero-content p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 1.3rem;
+            opacity: 0.92;
+            max-width: 540px;
+            margin-bottom: 32px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        [data-theme="dark"] .hero-content p {
+            font-weight: 300;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Ambiance ===== */
+        .ambiance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .ambiance-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: var(--fs-xl);
+            font-weight: var(--fw-heading);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        .ambiance-text p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: var(--fs-lg);
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        [data-theme="dark"] .ambiance-text p {
+            font-weight: 300;
+        }
+        .ambiance-text .feature-list {
+            margin: 20px 0 28px;
+        }
+        .ambiance-text .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            color: var(--text-secondary);
+        }
+        [data-theme="dark"] .ambiance-text .feature-list li {
+            font-weight: 300;
+        }
+        .ambiance-text .feature-list li i {
+            color: var(--gold-accent);
+            width: 20px;
+        }
+        .ambiance-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 20px 40px var(--shadow-color);
+            transition: all 0.4s ease;
+            border: 1px solid var(--border-color);
+            border-radius: var(--btn-radius) !important;
+        }
+        .ambiance-image:hover {
+            transform: scale(1.02);
+            border-color: var(--gold-accent);
+        }
+
+        /* ===== Menu Cards ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .menu-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border-radius: var(--btn-radius) !important;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-accent);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+        .menu-card .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+        .menu-card:hover .card-image {
+            transform: scale(1.05);
+        }
+        .menu-card .card-body {
+            padding: 24px 28px 28px;
+        }
+        .menu-card .card-body .dish-category {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            background: var(--badge-bg);
+            padding: 2px 12px;
+            display: inline-block;
+            margin-bottom: 8px;
+            border-radius: var(--btn-radius) !important;
+        }
+        .menu-card .card-body h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: var(--fw-heading);
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+        .menu-card .card-body .price {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        .menu-card .card-body p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        [data-theme="dark"] .menu-card .card-body p {
+            font-weight: 300;
+        }
+        .section-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ===== Chef's Special ===== */
+        .featured-dish {
+            background: var(--bg-section-alt);
+            backdrop-filter: blur(4px);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 80px 0;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .featured-dish .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .featured-dish .featured-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: var(--fs-xl);
+            font-weight: var(--fw-heading);
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        .featured-dish .featured-text h2 span {
+            color: var(--gold);
+        }
+        .featured-dish .featured-text p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: var(--fs-lg);
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            opacity: 0.85;
+        }
+        [data-theme="dark"] .featured-dish .featured-text p {
+            font-weight: 300;
+        }
+        .featured-dish .featured-text .btn {
+            margin-top: 8px;
+        }
+        .featured-dish .featured-image {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 20px 40px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            border-radius: var(--btn-radius) !important;
+        }
+        .featured-dish .featured-image:hover {
+            transform: scale(1.02);
+            border-color: var(--gold-accent);
+        }
+
+        /* ============================================================
+           AMENITIES – Glassmorphism with background (food_6.webp)
+           ============================================================ */
+        .amenities-section {
+            position: relative;
+            overflow: hidden;
+            padding: 60px 0;
+            background: var(--bg-body);
+        }
+
+        .amenities-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: url('assets/food_6.webp') center/cover no-repeat;
+            transform: scale(1.1);
+            transition: transform 8s ease;
+        }
+
+        .amenities-section:hover .amenities-bg {
+            transform: scale(1);
+        }
+
+        .amenities-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .amenities-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .amenities-section .section-header h2,
+        .amenities-section .section-header p {
+            color: #ffffff;
+        }
+
+        .amenities-section .section-tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--gold-accent);
+        }
+
+        .amenities-section .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+
+        .amenities-section .feature-item {
+            padding: 28px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: #ffffff;
+            border-radius: var(--btn-radius) !important;
+            transform: perspective(600px) rotateX(3deg) rotateY(0deg) translateZ(0);
+            transform-style: preserve-3d;
+        }
+
+        .amenities-section .feature-item:nth-child(1) {
+            transform: perspective(600px) rotateX(3deg) rotateY(-5deg) translateZ(5px);
+        }
+        .amenities-section .feature-item:nth-child(2) {
+            transform: perspective(600px) rotateX(3deg) rotateY(-2deg) translateZ(10px);
+        }
+        .amenities-section .feature-item:nth-child(3) {
+            transform: perspective(600px) rotateX(3deg) rotateY(2deg) translateZ(10px);
+        }
+        .amenities-section .feature-item:nth-child(4) {
+            transform: perspective(600px) rotateX(3deg) rotateY(5deg) translateZ(5px);
+        }
+
+        .amenities-section .feature-item:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: var(--gold-accent);
+            transform: translateY(-10px) rotateX(0deg) rotateY(0deg) translateZ(30px) scale(1.04);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .amenities-section .feature-item i {
+            font-size: 2.6rem;
+            color: var(--gold-accent);
+            margin-bottom: 12px;
+            display: block;
+            transform: translateZ(15px);
+            transition: transform 0.4s ease;
+        }
+
+        .amenities-section .feature-item:hover i {
+            transform: translateZ(35px) scale(1.1);
+        }
+
+        .amenities-section .feature-item h4 {
+            transform: translateZ(10px);
+        }
+        .amenities-section .feature-item p {
+            transform: translateZ(5px);
+        }
+
+        /* ============================================================
+           AUTH MODAL
+           ============================================================ */
+        .auth-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            padding: 20px;
+        }
+        .auth-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .auth-modal-overlay.open .auth-modal-box {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .auth-modal-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px 40px 32px;
+            transform: scale(0.92);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+            position: relative;
+            border-radius: var(--btn-radius) !important;
+        }
+
+        .auth-modal-box .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+        .auth-modal-box .auth-tabs button {
+            flex: 1;
+            padding: 10px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.3s ease;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            cursor: pointer;
+        }
+        .auth-modal-box .auth-tabs button:hover {
+            color: var(--text-primary);
+        }
+        .auth-modal-box .auth-tabs button.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+        .auth-modal-box .auth-tab-content {
+            display: none;
+        }
+        .auth-modal-box .auth-tab-content.active {
+            display: block;
+        }
+        .auth-modal-box .form-group {
+            margin-bottom: 16px;
+        }
+        .auth-modal-box .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .auth-modal-box .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--input-text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: var(--btn-radius) !important;
+        }
+        .auth-modal-box .form-group input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+            outline: none;
+        }
+        .auth-modal-box .form-group input::placeholder {
+            color: var(--input-placeholder);
+        }
+        .auth-modal-box .auth-error {
+            color: #d32f2f;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            min-height: 20px;
+        }
+        .auth-modal-box .auth-success {
+            color: #2e7d32;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            min-height: 20px;
+        }
+        .auth-modal-box .btn-primary {
+            width: 100%;
+            padding: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--btn-radius) !important;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .auth-modal-box .btn-primary:hover {
+            background: linear-gradient(180deg, #1a5a1e 0%, var(--gold-dark) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(27, 94, 32, 0.3);
+        }
+        .auth-modal-box .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .auth-modal-box .auth-footer {
+            text-align: center;
+            margin-top: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .auth-modal-box .auth-footer a {
+            color: var(--gold);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .auth-modal-box .auth-footer a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* ============================================================
+           RESERVATION MODAL (for Supabase booking)
+           ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-overlay.open .modal-box {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px 40px 32px;
+            transform: scale(0.92);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+            position: relative;
+            border-radius: var(--btn-radius) !important;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .modal-header .modal-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+        .modal-header .modal-logo img {
+            height: 44px;
+            width: auto;
+            border-radius: var(--btn-radius) !important;
+        }
+        .modal-header .modal-logo h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .modal-header .modal-logo h2 span {
+            color: var(--gold-accent);
+        }
+        .modal-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .modal-form .form-group {
+            margin-bottom: 18px;
+        }
+        .modal-form .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .modal-form .form-group input,
+        .modal-form .form-group select,
+        .modal-form .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--input-text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: var(--btn-radius) !important;
+        }
+        .modal-form .form-group input:focus,
+        .modal-form .form-group select:focus,
+        .modal-form .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+            outline: none;
+        }
+        .modal-form .form-group input::placeholder,
+        .modal-form .form-group textarea::placeholder {
+            color: var(--input-placeholder);
+        }
+        .modal-form .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .modal-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .modal-form .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .modal-actions .btn {
+            flex: 1;
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 0.85rem;
+        }
+
+        .modal-success {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .modal-success.show {
+            display: block;
+        }
+        .modal-success i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .modal-success h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .modal-success p {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .modal-success .btn {
+            margin-top: 16px;
+        }
+
+        .reservation-modal-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: url('assets/food (3).webp') center/cover no-repeat;
+            filter: blur(8px);
+            transform: scale(1.1);
+        }
+
+        /* ============================================================
+           WHATSAPP BOOKING MODAL (for ambiance "Book a Table")
+           ============================================================ */
+        .whatsapp-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            padding: 20px;
+        }
+        .whatsapp-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .whatsapp-modal-overlay.open .whatsapp-modal-box {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .whatsapp-modal-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px 40px 32px;
+            transform: scale(0.92);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+            position: relative;
+            border-radius: var(--btn-radius) !important;
+        }
+
+        .whatsapp-modal-box .modal-header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .whatsapp-modal-box .modal-header .modal-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+        .whatsapp-modal-box .modal-header .modal-logo img {
+            height: 44px;
+            width: auto;
+            border-radius: var(--btn-radius) !important;
+        }
+        .whatsapp-modal-box .modal-header .modal-logo h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .whatsapp-modal-box .modal-header .modal-logo h2 span {
+            color: var(--gold-accent);
+        }
+        .whatsapp-modal-box .modal-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .whatsapp-modal-box .modal-header .whatsapp-badge {
+            display: inline-block;
+            background: var(--whatsapp);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: var(--btn-radius) !important;
+            margin-top: 6px;
+        }
+
+        .whatsapp-modal-box .form-group {
+            margin-bottom: 18px;
+        }
+        .whatsapp-modal-box .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .whatsapp-modal-box .form-group input,
+        .whatsapp-modal-box .form-group select,
+        .whatsapp-modal-box .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--input-text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: var(--btn-radius) !important;
+        }
+        .whatsapp-modal-box .form-group input:focus,
+        .whatsapp-modal-box .form-group select:focus,
+        .whatsapp-modal-box .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+            outline: none;
+        }
+        .whatsapp-modal-box .form-group input::placeholder,
+        .whatsapp-modal-box .form-group textarea::placeholder {
+            color: var(--input-placeholder);
+        }
+        .whatsapp-modal-box .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .whatsapp-modal-box .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .whatsapp-modal-box .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .whatsapp-modal-box .modal-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .whatsapp-modal-box .modal-actions .btn {
+            flex: 1;
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 0.85rem;
+        }
+        .whatsapp-modal-box .modal-actions .btn-whatsapp-send {
+            background: linear-gradient(180deg, var(--whatsapp-dark) 0%, var(--whatsapp) 100%);
+            color: #fff;
+            border: none;
+            box-shadow: 0 2px 12px rgba(37, 211, 102, 0.25);
+        }
+        .whatsapp-modal-box .modal-actions .btn-whatsapp-send:hover {
+            background: linear-gradient(180deg, #179a46 0%, var(--whatsapp-dark) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .site-footer {
+            background: var(--footer-bg);
+            backdrop-filter: blur(4px);
+            padding: 50px 0 24px;
+            border-top: 1px solid var(--border-color);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+        .footer-brand .logo a {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+        [data-theme="dark"] .footer-brand .logo a {
+            color: #f5efe6;
+        }
+        .footer-brand .logo a .logo-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--btn-radius) !important;
+        }
+        .footer-brand .logo a img {
+            height: 30px;
+            width: auto;
+        }
+        .footer-brand p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 0.9rem;
+            margin: 12px 0 16px;
+            max-width: 300px;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        [data-theme="dark"] .footer-brand p {
+            font-weight: 300;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .footer-links h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: var(--fw-heading);
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+        .footer-links ul li a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        [data-theme="dark"] .footer-links ul li a {
+            font-weight: 300;
+        }
+        .footer-links ul li a:hover {
+            color: var(--gold-accent);
+            transform: translateX(4px);
+        }
+        .footer-contact p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+        [data-theme="dark"] .footer-contact p {
+            font-weight: 300;
+        }
+        .footer-contact p i {
+            width: 18px;
+            color: var(--gold-accent);
+            transition: color 0.3s ease;
+        }
+        .footer-contact p a {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        .footer-contact p a:hover {
+            color: var(--gold-accent);
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        [data-theme="dark"] .footer-bottom {
+            font-weight: 300;
+        }
+        .footer-legal-links a {
+            margin-left: 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-legal-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* ===== Scroll Reveal ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+            .amenities-section .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-content h1 {
+                font-size: calc(var(--fs-2xl) * 0.85);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .ambiance-grid,
+            .featured-dish .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .ambiance-image,
+            .featured-dish .featured-image {
+                height: 300px;
+            }
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-content h1 {
+                font-size: calc(var(--fs-2xl) * 0.8);
+            }
+            .slider-arrows {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            .slider-arrows.prev {
+                left: 12px;
+            }
+            .slider-arrows.next {
+                right: 12px;
+            }
+            .btn-booking .btn-text {
+                display: inline;
+            }
+            .amenities-section .feature-item {
+                transform: perspective(600px) rotateX(0deg) rotateY(0deg) translateZ(0) !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --fs-2xl: 2.4rem;
+                --fs-xl: 2rem;
+                --fs-lg: 1rem;
+                --header-height: 58px;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .main-nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--nav-bg);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                padding: 16px 24px 24px;
+                box-shadow: 0 8px 30px var(--shadow-color);
+                transform: translateY(-120%);
+                transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+                z-index: 999;
+                border-bottom: 1px solid var(--border-color);
+                max-height: calc(100vh - var(--header-height));
+                overflow-y: auto;
+            }
+            .main-nav.open {
+                transform: translateY(0);
+            }
+            .main-nav ul {
+                flex-direction: column;
+                gap: 6px;
+                align-items: stretch;
+            }
+            .main-nav a {
+                font-size: 1rem;
+                padding: 10px 14px;
+                border-radius: var(--btn-radius) !important;
+                background: rgba(255, 255, 255, 0.04);
+                justify-content: center;
+            }
+            .main-nav a .nav-label {
+                display: inline !important;
+            }
+            .main-nav a .nav-icon {
+                font-size: 1rem;
+            }
+            .main-nav a.active::after {
+                display: none;
+            }
+            .main-nav a:hover,
+            .main-nav a.active {
+                background: rgba(46, 125, 50, 0.08);
+            }
+            [data-theme="dark"] .main-nav a:hover,
+            [data-theme="dark"] .main-nav a.active {
+                background: rgba(76, 175, 80, 0.12);
+            }
+
+            .site-header {
+                padding: 8px 0;
+                height: var(--header-height);
+                transform: none !important;
+            }
+            .site-header:hover {
+                transform: none !important;
+            }
+            .site-header::after {
+                display: none;
+            }
+
+            .logo a {
+                font-size: 1rem;
+                gap: 6px;
+            }
+            .logo a img {
+                height: 26px;
+            }
+            .logo-text .tagline {
+                display: none;
+            }
+
+            .btn-booking .btn-text {
+                display: inline;
+                font-size: 0.65rem;
+            }
+            .btn-booking {
+                padding: 6px 12px;
+                gap: 4px;
+                font-size: 0.65rem;
+            }
+            .btn-booking i {
+                font-size: 0.8rem;
+            }
+
+            .auth-btn {
+                padding: 4px 10px;
+                font-size: 0.6rem;
+            }
+            .auth-btn .btn-label {
+                display: none;
+            }
+            .user-greeting .user-name {
+                font-size: 0.65rem;
+            }
+
+            .theme-toggle {
+                width: 30px;
+                height: 30px;
+                font-size: 0.85rem;
+            }
+
+            .hero-slider-wrap {
+                min-height: 70vh;
+                padding-top: calc(var(--header-height) + 40px);
+                padding-bottom: 30px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+                padding: 12px 20px;
+                font-size: 0.8rem;
+            }
+            .slider-arrows {
+                display: none;
+            }
+            .slider-dots {
+                bottom: 30px;
+                gap: 10px;
+            }
+            .slider-dots .dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .section {
+                padding: 48px 0;
+            }
+            .ambiance-text h2,
+            .featured-dish .featured-text h2 {
+                font-size: 2rem;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .amenities-section .features-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-legal-links a {
+                margin: 0 8px;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .featured-dish .featured-image {
+                height: 220px;
+            }
+
+            .auth-modal-box {
+                padding: 24px 18px;
+            }
+            .modal-box {
+                padding: 28px 20px 24px;
+                max-height: 95vh;
+            }
+            .modal-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .modal-actions {
+                flex-direction: column;
+            }
+            .modal-actions .btn {
+                width: 100%;
+            }
+            .whatsapp-modal-box {
+                padding: 24px 18px;
+                max-height: 95vh;
+            }
+            .whatsapp-modal-box .form-row {
+                grid-template-columns: 1fr;
+            }
+            .whatsapp-modal-box .modal-actions {
+                flex-direction: column;
+            }
+            .whatsapp-modal-box .modal-actions .btn {
+                width: 100%;
+            }
+            .amenities-section .feature-item {
+                transform: perspective(600px) rotateX(0deg) rotateY(0deg) translateZ(0) !important;
+            }
+            .amenities-section .feature-item:hover {
+                transform: translateY(-8px) scale(1.02) rotateX(0deg) rotateY(0deg) translateZ(20px) !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --fs-2xl: 1.8rem;
+                --fs-xl: 1.6rem;
+                --fs-lg: 0.9rem;
+                --header-height: 52px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-content p {
+                font-size: 0.85rem;
+            }
+            .hero-buttons .btn {
+                padding: 10px 18px;
+                font-size: 0.7rem;
+            }
+
+            .ambiance-image {
+                height: 200px;
+            }
+            .amenities-section .features-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .amenities-section .feature-item {
+                padding: 18px 10px;
+            }
+            .amenities-section .feature-item i {
+                font-size: 2rem;
+            }
+            .amenities-section .feature-item h4 {
+                font-size: 0.95rem;
+            }
+            .amenities-section .feature-item p {
+                font-size: 0.8rem;
+            }
+
+            .menu-card .card-body {
+                padding: 18px 20px 20px;
+            }
+            .menu-card .card-body h3 {
+                font-size: 1.2rem;
+            }
+            .menu-card .card-body .price {
+                font-size: 1rem;
+            }
+            .menu-card .card-body p {
+                font-size: 0.9rem;
+            }
+
+            .auth-modal-box {
+                padding: 18px 14px;
+            }
+            .auth-modal-box .auth-tabs button {
+                font-size: 0.7rem;
+                padding: 8px 0;
+            }
+            .modal-box {
+                padding: 20px 16px 20px;
+            }
+            .modal-header .modal-logo h2 {
+                font-size: 1.2rem;
+            }
+            .modal-header .modal-logo img {
+                height: 32px;
+            }
+            .modal-form .form-group input,
+            .modal-form .form-group select,
+            .modal-form .form-group textarea {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+            .whatsapp-modal-box {
+                padding: 18px 14px;
+            }
+            .whatsapp-modal-box .form-group input,
+            .whatsapp-modal-box .form-group select,
+            .whatsapp-modal-box .form-group textarea {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+
+            .footer-brand .logo a {
+                font-size: 1rem;
+            }
+            .footer-brand .logo a img {
+                height: 24px;
+            }
+            .footer-brand p {
+                font-size: 0.85rem;
+            }
+            .footer-links ul li a,
+            .footer-contact p {
+                font-size: 0.85rem;
+            }
+            .auth-btn .btn-label {
+                display: none;
+            }
+            .auth-btn {
+                padding: 4px 8px;
+                font-size: 0.55rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .main-nav a {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+            .logo a {
+                font-size: 0.85rem;
+            }
+            .logo a img {
+                height: 20px;
+            }
+            .theme-toggle {
+                width: 26px;
+                height: 26px;
+                font-size: 0.75rem;
+            }
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+            .auth-btn {
+                padding: 2px 6px;
+                font-size: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+    <a href="https://wa.me/256764752911?text=Hello%20Kai%20Country%20Resort%2C%20I%27d%20like%20to%20make%20a%20reservation%20inquiry." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip">Chat with us</span>
+    </a>
+
+    <!-- ============================================================
+    HEADER – FIXED GLASSMORPHISM (from accommodation page)
+    ============================================================ -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="home.html">
+                    <span class="logo-wrapper">
+                        <img src="assets/logo.webp" alt="Kai Country Resort Logo" />
+                    </span>
+                    <span class="logo-text">
+                        Kai Country Resort
+                        <span class="tagline">Kyenjojo, Uganda</span>
+                    </span>
+                </a>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="home.html"><i class="fas fa-home nav-icon"></i><span class="nav-label">Home</span></a></li>
+                    <li><a href="accommodation.html"><i class="fas fa-bed nav-icon"></i><span class="nav-label">Accommodation</span></a></li>
+                    <li><a href="restaurant.html" class="active"><i class="fas fa-utensils nav-icon"></i><span class="nav-label">Restaurant</span></a></li>
+                    <li><a href="gallery.html"><i class="fas fa-images nav-icon"></i><span class="nav-label">Gallery</span></a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope nav-icon"></i><span class="nav-label">Contact</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <span class="user-greeting" id="userGreeting">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="user-name" id="userNameDisplay">Guest</span>
+                </span>
+                <button class="auth-btn" id="authBtn">
+                    <i class="fas fa-user"></i>
+                    <span class="btn-label">Sign In</span>
+                </button>
+                <button class="btn-booking" id="headerBookBtn">
+                    <i class="fas fa-calendar-check"></i>
+                    <span class="btn-text">Book Table</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SLIDER ===== -->
+    <section class="hero-slider-wrap" id="restaurant-hero">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active" style="background-image: url('assets/shade.webp');"></div>
+            <div class="slide" style="background-image: url('assets/bar2.webp');"></div>
+        </div>
+        <button class="slider-arrows prev" id="prevSlide" aria-label="Previous slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-arrows next" id="nextSlide" aria-label="Next slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="slider-dots" id="sliderDots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+        </div>
+        <div class="container hero-content">
+            <span class="section-tag">Dine with us</span>
+            <h1>Savor the <span class="highlight">Flavors</span> of Uganda</h1>
+            <p>Delicious meals crafted with love, served with a smile. From local delicacies to international favorites, every dish tells a story.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn">Explore the Menu</a>
+                <button class="btn" onclick="openReservationModal()"><i class="fas fa-calendar-check"></i> Reserve a Table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AMBIANCE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="ambiance-grid">
+                <div class="ambiance-text">
+                    <span class="section-tag">Ambiance</span>
+                    <h2>Dine in the Heart of Nature</h2>
+                    <p>Our restaurant offers a warm, inviting atmosphere with a view of the lush gardens. Whether you're craving a hearty local feast or familiar international comfort food, our chefs use the freshest ingredients to create unforgettable meals.</p>
+                    <p>Enjoy your meal indoors or on our scenic outdoor terrace, surrounded by the sights and sounds of the Ugandan countryside.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Scenic garden views</li>
+                        <li><i class="fas fa-check-circle"></i> Indoor &amp; outdoor seating</li>
+                        <li><i class="fas fa-check-circle"></i> Fresh, locally sourced ingredients</li>
+                        <li><i class="fas fa-check-circle"></i> Live band available for hire</li>
+                    </ul>
+                    <!-- WhatsApp Booking Button - opens the WhatsApp form -->
+                    <button class="btn btn-whatsapp" onclick="openWhatsAppBookingModal()"><i class="fab fa-whatsapp"></i> Book a Table</button>
+                </div>
+                <div class="ambiance-image" style="background-image: url('assets/shade.webp');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section class="section section-alt" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Menu</span>
+                <h2>Our Signature Dishes</h2>
+                <p>A taste of tradition and innovation. Here are some of the favorites our guests keep coming back for.</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="card-image" style="background-image: url('assets/food (8).webp');"></div>
+                    <div class="card-body">
+                        <span class="dish-category">International</span>
+                        <h3>Pizza</h3>
+                        <span class="price">UGX 30,000</span>
+                        <p>Freshly baked, golden-crust pizza loaded with bubbly, melted mozzarella and a vibrant medley of savory veggies.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-image" style="background-image: url('assets/food (2).webp');"></div>
+                    <div class="card-body">
+                        <span class="dish-category">Local Special</span>
+                        <h3>Stew &amp; Salad</h3>
+                        <span class="price">UGX 20,000</span>
+                        <p>A vibrant plate with yams, tomato stew, avocado, and salad — balanced, colorful, and nourishing homemade Ugandan-style meal.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-image" style="background-image: url('assets/food (6).webp');"></div>
+                    <div class="card-body">
+                        <span class="dish-category">Main Course</span>
+                        <h3>Rusaniya</h3>
+                        <span class="price">UGX 65,000</span>
+                        <p>A vibrant, mouthwatering platter featuring fluffy vegetable rice surrounded by tender shredded chicken in rich gravy, savory charred beef, and crispy golden baby potatoes, perfectly balanced with fresh avocado, crisp garden salad, and sweet boiled plantains.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-image" style="background-image: url('assets/food (9).webp');"></div>
+                    <div class="card-body">
+                        <span class="dish-category">Local Special</span>
+                        <h3>Beef Stew &amp; Matoke</h3>
+                        <span class="price">UGX 20,000</span>
+                        <p>Tender beef slowly cooked in a rich tomato and onion sauce, served with steamed matoke (plantains).</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-image" style="background-image: url('assets/food (10).webp');"></div>
+                    <div class="card-body">
+                        <span class="dish-category">Main Course</span>
+                        <h3>Rice, Beef &amp; Fries</h3>
+                        <span class="price">UGX 20,000</span>
+                        <p>Golden rice with veggies, crispy fries, saucy meat, avocado, and salad. A hearty, colorful Ugandan-style platter.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="card-image" style="background-image: url('assets/food (1).webp');"></div>
+                    <div class="card-body">
+                        <span class="dish-category">Local Special</span>
+                        <h3>Local Meal</h3>
+                        <span class="price">UGX 20,000</span>
+                        <p>Steamed plantains, vegetable rice, avocado, and salad paired with creamy G-nuts sauce. A wholesome, colorful Ugandan-style serving.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section-cta">
+                <!-- This button opens the Supabase reservation modal -->
+                <button class="btn" onclick="openReservationModal()">Reserve a Table to Try These</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CHEF'S SPECIAL – Updated ===== -->
+    <section class="featured-dish">
+        <div class="container">
+            <div class="featured-text">
+                <span class="section-tag">Chef's Special</span>
+                <h2>Today's Delight: <span>Gnut Paste &amp; Matooke</span></h2>
+                <p>Our homestyle favorite brings together creamy gnut paste simmered to perfection, paired with steamed matooke, fluffy rice, and fresh avocado slices. This wholesome plate balances rich, nutty flavors with the natural sweetness of bananas and the cool freshness of avocado — a true taste of tradition.</p>
+                <p><strong>Pair it with:</strong> A refreshing glass of fresh mango juice or our house‑made hibiscus tea.</p>
+                <!-- This button opens the Supabase reservation modal -->
+                <button class="btn" onclick="openReservationModal()">Reserve &amp; Try This Dish</button>
+            </div>
+            <div class="featured-image" style="background-image: url('assets/food (1).webp');"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    RESTAURANT AMENITIES – Glassmorphism background (food_6.webp)
+    ============================================================ -->
+    <section class="amenities-section">
+        <div class="amenities-bg" role="img" aria-label="Restaurant background with food_6.webp"></div>
+        <div class="amenities-overlay"></div>
+
+        <div class="container amenities-content">
+            <div class="section-header reveal">
+                <span class="section-tag">Why Dine Here</span>
+                <h2>More Than Just a Meal</h2>
+                <p>We believe dining is an experience. Here's what makes our restaurant special.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Fresh Ingredients</h4>
+                    <p>Sourced daily from local farms and gardens.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-music"></i>
+                    <h4>Live Band</h4>
+                    <p>Enjoy live music with your meal (available for hire).</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Local &amp; International</h4>
+                    <p>A diverse menu to suit every palate.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-tree"></i>
+                    <h4>Scenic Garden View</h4>
+                    <p>Dine with a view of our lush, tranquil gardens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    AUTH MODAL – Login / Sign Up (with email confirmation)
+    ============================================================ -->
+    <div class="auth-modal-overlay" id="authModal">
+        <div class="auth-modal-box">
+            <button class="modal-close" id="authModalClose" aria-label="Close auth form">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="auth-tabs" id="authTabs">
+                <button class="active" data-tab="login">Sign In</button>
+                <button data-tab="signup">Create Account</button>
+            </div>
+
+            <!-- Login Tab -->
+            <div class="auth-tab-content active" id="authLogin">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="you@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required />
+                    </div>
+                    <div class="auth-error" id="loginError"></div>
+                    <button type="submit" class="btn-primary">Sign In</button>
+                    <div class="auth-footer">
+                        Don't have an account? <a id="switchToSignup">Create one</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Signup Tab -->
+            <div class="auth-tab-content" id="authSignup">
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="Your full name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPhone">Phone Number</label>
+                        <input type="tel" id="signupPhone" placeholder="+256 700 000 000" />
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="you@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Min 6 characters" required minlength="6" />
+                    </div>
+                    <div class="auth-error" id="signupError"></div>
+                    <div class="auth-success" id="signupSuccess"></div>
+                    <button type="submit" class="btn-primary">Create Account</button>
+                    <div class="auth-footer">
+                        Already have an account? <a id="switchToLogin">Sign in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    RESERVATION MODAL (Supabase booking)
+    ============================================================ -->
+    <div class="modal-overlay" id="reservationModal">
+        <div class="reservation-modal-bg"></div>
+        <div class="modal-box reservation-modal">
+            <button class="modal-close" id="resModalClose" aria-label="Close reservation form">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-header">
+                <div class="modal-logo">
+                    <img src="assets/logo.webp" alt="Kai Country Resort Logo" />
+                    <h2>Kai<span>Country</span></h2>
+                </div>
+                <p>Reserve your table at our restaurant</p>
+                <p id="resAuthStatus" style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">
+                    <i class="fas fa-info-circle"></i> Logged in as <span id="resAuthUser">Guest</span>
+                </p>
+            </div>
+
+            <form class="modal-form" id="reservationModalForm" novalidate>
+                <div id="resFormFields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resModalName">Full Name *</label>
+                            <input type="text" id="resModalName" placeholder="Your name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="resModalPhone">Phone Number *</label>
+                            <input type="tel" id="resModalPhone" placeholder="+256 700 000 000" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="resModalEmail">Email Address</label>
+                        <input type="email" id="resModalEmail" placeholder="you@example.com" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resModalDate">Date *</label>
+                            <input type="date" id="resModalDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="resModalTime">Time *</label>
+                            <select id="resModalTime" required>
+                                <option value="">Select time</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                                <option value="22:00">10:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="resModalGuests">Number of Guests *</label>
+                        <select id="resModalGuests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="7">7 Guests</option>
+                            <option value="8">8 Guests</option>
+                            <option value="9">9 Guests</option>
+                            <option value="10">10 Guests</option>
+                            <option value="10+">10+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resModalRequests">Special Requests (optional)</label>
+                        <textarea id="resModalRequests" placeholder="Dietary restrictions, seating preferences, celebration notes..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-success" id="resModalSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Reservation Sent!</h3>
+                    <p>Thank you for choosing Kai Country Resort. We'll confirm your table booking shortly.</p>
+                    <button class="btn" onclick="closeReservationModal()">Close</button>
+                </div>
+
+                <div class="modal-actions" id="resModalActions">
+                    <button type="button" class="btn btn-cancel" id="resModalCancel">Cancel</button>
+                    <button type="submit" class="btn btn-submit" id="resModalSubmit">
+                        <i class="fas fa-paper-plane"></i> Send Reservation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    WHATSAPP BOOKING MODAL (for ambiance "Book a Table")
+    ============================================================ -->
+    <div class="whatsapp-modal-overlay" id="whatsappBookingModal">
+        <div class="whatsapp-modal-box">
+            <button class="modal-close" id="whatsappModalClose" aria-label="Close WhatsApp booking form">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-header">
+                <div class="modal-logo">
+                    <img src="assets/logo.webp" alt="Kai Country Resort Logo" />
+                    <h2>Kai<span>Country</span></h2>
+                </div>
+                <p>Book a table via WhatsApp</p>
+                <div class="whatsapp-badge"><i class="fab fa-whatsapp"></i> We'll respond via WhatsApp</div>
+            </div>
+
+            <form id="whatsappBookingForm">
+                <div id="whatsappFormFields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="waName">Full Name *</label>
+                            <input type="text" id="waName" placeholder="Your full name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="waPhone">Phone Number *</label>
+                            <input type="tel" id="waPhone" placeholder="+256 700 000 000" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="waEmail">Email Address</label>
+                        <input type="email" id="waEmail" placeholder="you@example.com" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="waDate">Date *</label>
+                            <input type="date" id="waDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="waTime">Time *</label>
+                            <select id="waTime" required>
+                                <option value="">Select time</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                                <option value="22:00">10:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="waGuests">Number of Guests *</label>
+                        <select id="waGuests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="7">7 Guests</option>
+                            <option value="8">8 Guests</option>
+                            <option value="9">9 Guests</option>
+                            <option value="10">10 Guests</option>
+                            <option value="10+">10+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="waRequests">Special Requests (optional)</label>
+                        <textarea id="waRequests" placeholder="Dietary restrictions, seating preferences, celebration notes..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" id="whatsappModalCancel">Cancel</button>
+                    <button type="submit" class="btn btn-whatsapp-send" id="whatsappSendBtn">
+                        <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <a href="home.html">
+                            <span class="logo-wrapper">
+                                <img src="assets/logo.webp" alt="Kai Country Resort Logo" />
+                            </span>
+                            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; display: inline-block; vertical-align: middle;">Kai Country Resort</span>
+                        </a>
+                    </div>
+                    <p>Your affordable getaway along the Kampala–Fort Portal Road. Comfort, warmth, and Ugandan hospitality.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="accommodation.html">Accommodation</a></li>
+                        <li><a href="restaurant.html">Restaurant</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get in Touch</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Kampala–Fort Portal Road, Kyenjojo</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+256702908858">+256 702 908 858</a></p>
+                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/256764752911" target="_blank">WhatsApp Us</a></p>
+                    <p><i class="fas fa-envelope"></i> kaicountryresort1@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kai Country Resort. All rights reserved.</p>
+                <p class="footer-legal-links">
+                    <a href="terms.html">Terms</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    SUPABASE SDK + SCRIPT
+    ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <script>
+        /**
+         * ============================================================
+         * KAI COUNTRY RESORT – RESTAURANT PAGE
+         * Complete authentication + WhatsApp booking form
+         * ============================================================
+         */
+
+        (function() {
+            'use strict';
+
+            // ---- Supabase Client (with error handling) ----
+            let supabaseClient = null;
+            try {
+                supabaseClient = supabase.createClient(
+                    'https://lupfxujjjvitjplgwnak.supabase.co',
+                    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1cGZ4dWpqanZpdGpwbGd3bmFrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzOTEwMjUsImV4cCI6MjA5Nzk2NzAyNX0.J1hVzCIK1mssYz6yHA4wkYRvE0GSx6mck9kiKuxFX5E'
+                );
+                console.log('✅ Supabase client initialized');
+            } catch (e) {
+                console.warn('⚠️ Supabase client initialization failed:', e);
+                // Create a fallback dummy client to prevent errors
+                supabaseClient = {
+                    auth: {
+                        getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+                        signInWithPassword: () => Promise.resolve({ data: null, error: new Error('Supabase unavailable') }),
+                        signUp: () => Promise.resolve({ data: null, error: new Error('Supabase unavailable') }),
+                        signOut: () => Promise.resolve({ error: null }),
+                        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } })
+                    },
+                    from: () => ({
+                        insert: () => Promise.resolve({ error: new Error('Supabase unavailable') })
+                    })
+                };
+            }
+
+            // ---- DOM Refs ----
+            const authModal = document.getElementById('authModal');
+            const authModalClose = document.getElementById('authModalClose');
+            const authBtn = document.getElementById('authBtn');
+            const authTabs = document.getElementById('authTabs');
+            const authLogin = document.getElementById('authLogin');
+            const authSignup = document.getElementById('authSignup');
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const loginError = document.getElementById('loginError');
+            const signupError = document.getElementById('signupError');
+            const signupSuccess = document.getElementById('signupSuccess');
+            const switchToSignup = document.getElementById('switchToSignup');
+            const switchToLogin = document.getElementById('switchToLogin');
+            const userGreeting = document.getElementById('userGreeting');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            const resAuthUser = document.getElementById('resAuthUser');
+
+            // Reservation modal refs
+            const resModal = document.getElementById('reservationModal');
+            const resModalClose = document.getElementById('resModalClose');
+            const resModalCancel = document.getElementById('resModalCancel');
+            const resForm = document.getElementById('reservationModalForm');
+            const resSubmitBtn = document.getElementById('resModalSubmit');
+            const resSuccess = document.getElementById('resModalSuccess');
+            const resFormFields = document.getElementById('resFormFields');
+            const resActions = document.getElementById('resModalActions');
+            const resModalName = document.getElementById('resModalName');
+            const resModalPhone = document.getElementById('resModalPhone');
+            const resModalEmail = document.getElementById('resModalEmail');
+            const resModalDate = document.getElementById('resModalDate');
+            const resModalTime = document.getElementById('resModalTime');
+            const resModalGuests = document.getElementById('resModalGuests');
+            const resModalRequests = document.getElementById('resModalRequests');
+
+            // WhatsApp booking modal refs
+            const waModal = document.getElementById('whatsappBookingModal');
+            const waModalClose = document.getElementById('whatsappModalClose');
+            const waModalCancel = document.getElementById('whatsappModalCancel');
+            const waForm = document.getElementById('whatsappBookingForm');
+            const waSendBtn = document.getElementById('whatsappSendBtn');
+            const waName = document.getElementById('waName');
+            const waPhone = document.getElementById('waPhone');
+            const waEmail = document.getElementById('waEmail');
+            const waDate = document.getElementById('waDate');
+            const waTime = document.getElementById('waTime');
+            const waGuests = document.getElementById('waGuests');
+            const waRequests = document.getElementById('waRequests');
+
+            // Theme
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+
+            // ---- State ----
+            let currentUser = null;
+
+            // ---- Theme ----
+            function getTheme() {
+                return html.getAttribute('data-theme') || 'light';
+            }
+
+            function setTheme(theme) {
+                html.setAttribute('data-theme', theme);
+                localStorage.setItem('kai-theme', theme);
+                updateThemeIcons(theme);
+            }
+
+            function toggleTheme() {
+                const current = getTheme();
+                setTheme(current === 'light' ? 'dark' : 'light');
+            }
+
+            function updateThemeIcons(theme) {
+                const isDark = theme === 'dark';
+                document.querySelectorAll('.theme-toggle').forEach(el => {
+                    const icon = el.querySelector('i');
+                    if (icon) {
+                        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+                    }
+                });
+            }
+
+            const savedTheme = localStorage.getItem('kai-theme') || 'light';
+            setTheme(savedTheme);
+            themeToggle.addEventListener('click', toggleTheme);
+
+            // ---- Mobile Nav ----
+            const navToggle = document.getElementById('navToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            navToggle.addEventListener('click', function() {
+                const isOpen = mainNav.classList.toggle('open');
+                navToggle.classList.toggle('open', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('open');
+                    navToggle.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    const isNavOpen = mainNav.classList.contains('open');
+                    if (isNavOpen && !mainNav.contains(e.target) && !navToggle.contains(e.target)) {
+                        mainNav.classList.remove('open');
+                        navToggle.classList.remove('open');
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+
+            // ---- Sticky Header ----
+            const header = document.getElementById('siteHeader');
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                if (currentScroll > 60) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // ---- Hero Slider ----
+            const slides = document.querySelectorAll('.hero-slider .slide');
+            const dots = document.querySelectorAll('.slider-dots .dot');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            let currentSlide = 0,
+                slideInterval;
+
+            function goToSlide(index) {
+                slides.forEach(function(s) { s.classList.remove('active'); });
+                dots.forEach(function(d) { d.classList.remove('active'); });
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+                currentSlide = index;
+            }
+
+            function nextSlideFn() {
+                var next = (currentSlide + 1) % slides.length;
+                goToSlide(next);
+            }
+
+            function prevSlideFn() {
+                var prev = (currentSlide - 1 + slides.length) % slides.length;
+                goToSlide(prev);
+            }
+
+            function startAutoSlide() {
+                if (slideInterval) clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlideFn, 5000);
+            }
+
+            function stopAutoSlide() {
+                if (slideInterval) {
+                    clearInterval(slideInterval);
+                    slideInterval = null;
+                }
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function() {
+                    stopAutoSlide();
+                    prevSlideFn();
+                    startAutoSlide();
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function() {
+                    stopAutoSlide();
+                    nextSlideFn();
+                    startAutoSlide();
+                });
+            }
+            dots.forEach(function(dot, index) {
+                dot.addEventListener('click', function() {
+                    stopAutoSlide();
+                    goToSlide(index);
+                    startAutoSlide();
+                });
+            });
+            var heroWrap = document.querySelector('.hero-slider-wrap');
+            if (heroWrap) {
+                heroWrap.addEventListener('mouseenter', stopAutoSlide);
+                heroWrap.addEventListener('mouseleave', startAutoSlide);
+                heroWrap.addEventListener('touchstart', stopAutoSlide);
+                heroWrap.addEventListener('touchend', startAutoSlide);
+            }
+            startAutoSlide();
+
+            // ============================================================
+            // AUTHENTICATION – Email confirmation required
+            // ============================================================
+
+            // ---- Update UI for Logged In User ----
+            function updateUIForLoggedInUser(user) {
+                if (user) {
+                    const name = user.user_metadata?.name || user.email?.split('@')[0] || 'Guest';
+                    userNameDisplay.textContent = name;
+                    userGreeting.classList.add('show');
+                    authBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> <span class="btn-label">Sign Out</span>';
+                    authBtn.classList.add('logout-btn');
+                    resAuthUser.textContent = name;
+                    // Auto-fill reservation form
+                    if (resModalName) {
+                        resModalName.value = user.user_metadata?.name || '';
+                    }
+                    if (resModalPhone) {
+                        resModalPhone.value = user.user_metadata?.phone || '';
+                    }
+                    if (resModalEmail) {
+                        resModalEmail.value = user.email || '';
+                    }
+                    // Auto-fill WhatsApp form
+                    if (waName) {
+                        waName.value = user.user_metadata?.name || '';
+                    }
+                    if (waPhone) {
+                        waPhone.value = user.user_metadata?.phone || '';
+                    }
+                    if (waEmail) {
+                        waEmail.value = user.email || '';
+                    }
+                } else {
+                    userGreeting.classList.remove('show');
+                    authBtn.innerHTML = '<i class="fas fa-user"></i> <span class="btn-label">Sign In</span>';
+                    authBtn.classList.remove('logout-btn');
+                    resAuthUser.textContent = 'Guest';
+                    // Clear auto-filled fields when logged out
+                    if (resModalName) resModalName.value = '';
+                    if (resModalPhone) resModalPhone.value = '';
+                    if (resModalEmail) resModalEmail.value = '';
+                    if (waName) waName.value = '';
+                    if (waPhone) waPhone.value = '';
+                    if (waEmail) waEmail.value = '';
+                }
+            }
+
+            // ---- Auth Modal ----
+            function openAuthModal(tab) {
+                authModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                if (tab === 'signup') {
+                    switchAuthTab('signup');
+                } else {
+                    switchAuthTab('login');
+                }
+                loginError.textContent = '';
+                signupError.textContent = '';
+                signupSuccess.textContent = '';
+            }
+
+            function closeAuthModal() {
+                authModal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            // ---- Auth Tabs ----
+            function switchAuthTab(tab) {
+                document.querySelectorAll('.auth-tabs button').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tab);
+                });
+                authLogin.classList.toggle('active', tab === 'login');
+                authSignup.classList.toggle('active', tab === 'signup');
+                loginError.textContent = '';
+                signupError.textContent = '';
+                signupSuccess.textContent = '';
+            }
+
+            // ---- Login ----
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value.trim();
+
+                if (!email || !password) {
+                    loginError.textContent = 'Please fill in all fields.';
+                    return;
+                }
+
+                loginError.textContent = '';
+                const submitBtn = this.querySelector('.btn-primary');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Signing in...';
+
+                try {
+                    if (!supabaseClient) throw new Error('Supabase client not available');
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+
+                    if (error) {
+                        if (error.message && error.message.toLowerCase().includes('email not confirmed')) {
+                            loginError.textContent =
+                                '⚠️ Please confirm your email address first. Check your inbox for the confirmation link.';
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'Sign In';
+                            return;
+                        }
+                        throw error;
+                    }
+
+                    if (data.user) {
+                        if (!data.user.confirmed_at) {
+                            loginError.textContent =
+                                '⚠️ Please confirm your email address first. Check your inbox for the confirmation link.';
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'Sign In';
+                            return;
+                        }
+
+                        currentUser = data.user;
+                        localStorage.setItem('kai_user', JSON.stringify({
+                            id: data.user.id,
+                            email: data.user.email,
+                            name: data.user.user_metadata?.name || ''
+                        }));
+                        updateUIForLoggedInUser(data.user);
+                        closeAuthModal();
+                    }
+
+                } catch (error) {
+                    console.error('Login error:', error);
+                    loginError.textContent = error.message || 'Invalid email or password.';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Sign In';
+                }
+            });
+
+            // ---- Signup ----
+            signupForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('signupName').value.trim();
+                const phone = document.getElementById('signupPhone').value.trim();
+                const email = document.getElementById('signupEmail').value.trim();
+                const password = document.getElementById('signupPassword').value;
+
+                if (!name || !email || !password) {
+                    signupError.textContent = 'Please fill in all required fields.';
+                    return;
+                }
+                if (password.length < 6) {
+                    signupError.textContent = 'Password must be at least 6 characters.';
+                    return;
+                }
+
+                signupError.textContent = '';
+                signupSuccess.textContent = '';
+                const submitBtn = this.querySelector('.btn-primary');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Creating account...';
+
+                try {
+                    if (!supabaseClient) throw new Error('Supabase client not available');
+                    const { data, error } = await supabaseClient.auth.signUp({
+                        email,
+                        password,
+                        options: {
+                            data: {
+                                name: name,
+                                phone: phone || null
+                            },
+                            emailRedirectTo: window.location.href
+                        }
+                    });
+
+                    if (error) throw error;
+
+                    if (data.user) {
+                        if (!data.user.confirmed_at) {
+                            signupSuccess.textContent =
+                                '✅ Account created! Please check your email to confirm your account before signing in.';
+                            updateUIForLoggedInUser(null);
+                            document.getElementById('signupPassword').value = '';
+                            setTimeout(() => {
+                                switchAuthTab('login');
+                                signupSuccess.textContent = '';
+                                document.getElementById('loginEmail').value = email;
+                                document.getElementById('loginError').textContent =
+                                    'Please confirm your email before signing in.';
+                            }, 3000);
+                        } else {
+                            currentUser = data.user;
+                            localStorage.setItem('kai_user', JSON.stringify({
+                                id: data.user.id,
+                                email: data.user.email,
+                                name: name
+                            }));
+                            signupSuccess.textContent = 'Account created! You are now signed in.';
+                            updateUIForLoggedInUser(data.user);
+                            setTimeout(() => {
+                                closeAuthModal();
+                            }, 800);
+                        }
+                    }
+
+                } catch (error) {
+                    console.error('Signup error:', error);
+                    signupError.textContent = error.message || 'Failed to create account. Please try again.';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Create Account';
+                }
+            });
+
+            // ---- Logout ----
+            async function handleLogout() {
+                try {
+                    if (supabaseClient) {
+                        await supabaseClient.auth.signOut();
+                    }
+                    currentUser = null;
+                    localStorage.removeItem('kai_user');
+                    updateUIForLoggedInUser(null);
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+            }
+
+            // ---- Check Session on Load ----
+            async function checkSession() {
+                try {
+                    if (!supabaseClient) {
+                        currentUser = null;
+                        updateUIForLoggedInUser(null);
+                        return;
+                    }
+                    const { data, error } = await supabaseClient.auth.getSession();
+                    if (error) throw error;
+
+                    if (data?.session?.user) {
+                        const user = data.session.user;
+                        if (user.confirmed_at) {
+                            currentUser = user;
+                            updateUIForLoggedInUser(currentUser);
+                            return;
+                        } else {
+                            await supabaseClient.auth.signOut();
+                            localStorage.removeItem('kai_user');
+                            currentUser = null;
+                            updateUIForLoggedInUser(null);
+                            return;
+                        }
+                    }
+
+                    const saved = localStorage.getItem('kai_user');
+                    if (saved) {
+                        try {
+                            const parsed = JSON.parse(saved);
+                            if (parsed && parsed.id) {
+                                const { data: refreshData } = await supabaseClient.auth.getSession();
+                                if (refreshData?.session?.user && refreshData.session.user.confirmed_at) {
+                                    currentUser = refreshData.session.user;
+                                    updateUIForLoggedInUser(currentUser);
+                                    return;
+                                }
+                            }
+                        } catch (e) {}
+                    }
+
+                    currentUser = null;
+                    updateUIForLoggedInUser(null);
+
+                } catch (error) {
+                    console.error('Session check error:', error);
+                    currentUser = null;
+                    updateUIForLoggedInUser(null);
+                }
+            }
+
+            // ---- Auth state change listener ----
+            if (supabaseClient) {
+                supabaseClient.auth.onAuthStateChange((event, session) => {
+                    if (event === 'SIGNED_IN' && session?.user) {
+                        if (session.user.confirmed_at) {
+                            currentUser = session.user;
+                            localStorage.setItem('kai_user', JSON.stringify({
+                                id: session.user.id,
+                                email: session.user.email,
+                                name: session.user.user_metadata?.name || ''
+                            }));
+                            updateUIForLoggedInUser(session.user);
+                        } else {
+                            supabaseClient.auth.signOut();
+                            localStorage.removeItem('kai_user');
+                            currentUser = null;
+                            updateUIForLoggedInUser(null);
+                            alert('Please confirm your email before signing in. Check your inbox.');
+                        }
+                    } else if (event === 'SIGNED_OUT') {
+                        currentUser = null;
+                        localStorage.removeItem('kai_user');
+                        updateUIForLoggedInUser(null);
+                    }
+                });
+            }
+
+            // ============================================================
+            // RESERVATION MODAL (Supabase)
+            // ============================================================
+
+            // ---- GLOBALLY EXPOSE FUNCTIONS (FIX: ensure they're on window) ----
+            window.openReservationModal = function() {
+                if (currentUser) {
+                    resModalName.value = currentUser.user_metadata?.name || '';
+                    resModalPhone.value = currentUser.user_metadata?.phone || '';
+                    resModalEmail.value = currentUser.email || '';
+                    resAuthUser.textContent = currentUser.user_metadata?.name || currentUser.email?.split('@')[0] ||
+                        'Guest';
+                } else {
+                    resAuthUser.textContent = 'Guest';
+                }
+
+                var today = new Date();
+                var tomorrow = new Date(today);
+                tomorrow.setDate(today.getDate() + 1);
+                var y = tomorrow.getFullYear();
+                var m = String(tomorrow.getMonth() + 1).padStart(2, '0');
+                var d = String(tomorrow.getDate()).padStart(2, '0');
+                resModalDate.value = y + '-' + m + '-' + d;
+
+                resSuccess.classList.remove('show');
+                resFormFields.style.display = 'block';
+                resActions.style.display = 'flex';
+
+                resModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                mainNav.classList.remove('open');
+                navToggle.classList.remove('open');
+            };
+
+            window.closeReservationModal = function() {
+                resModal.classList.remove('open');
+                document.body.style.overflow = '';
+                resForm.reset();
+                resSuccess.classList.remove('show');
+                resFormFields.style.display = 'block';
+                resActions.style.display = 'flex';
+            };
+
+            // ---- GLOBALLY EXPOSE WHATSAPP FUNCTION (FIX: was missing) ----
+            window.openWhatsAppBookingModal = function() {
+                // Auto-fill if user is logged in
+                if (currentUser) {
+                    waName.value = currentUser.user_metadata?.name || '';
+                    waPhone.value = currentUser.user_metadata?.phone || '';
+                    waEmail.value = currentUser.email || '';
+                }
+
+                // Set default date to tomorrow
+                var today = new Date();
+                var tomorrow = new Date(today);
+                tomorrow.setDate(today.getDate() + 1);
+                var y = tomorrow.getFullYear();
+                var m = String(tomorrow.getMonth() + 1).padStart(2, '0');
+                var d = String(tomorrow.getDate()).padStart(2, '0');
+                waDate.value = y + '-' + m + '-' + d;
+
+                waModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                mainNav.classList.remove('open');
+                navToggle.classList.remove('open');
+            };
+
+            function closeWhatsAppBookingModal() {
+                waModal.classList.remove('open');
+                document.body.style.overflow = '';
+                waForm.reset();
+            }
+
+            // ---- Event listeners ----
+            resModalClose.addEventListener('click', window.closeReservationModal);
+            resModalCancel.addEventListener('click', window.closeReservationModal);
+            resModal.addEventListener('click', function(e) {
+                if (e.target === this) window.closeReservationModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && resModal.classList.contains('open')) {
+                    window.closeReservationModal();
+                }
+            });
+
+            waModalClose.addEventListener('click', closeWhatsAppBookingModal);
+            waModalCancel.addEventListener('click', closeWhatsAppBookingModal);
+            waModal.addEventListener('click', function(e) {
+                if (e.target === this) closeWhatsAppBookingModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && waModal.classList.contains('open')) {
+                    closeWhatsAppBookingModal();
+                }
+            });
+
+            // ---- Reservation Form Submission ----
+            resForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                var name = resModalName.value.trim();
+                var phone = resModalPhone.value.trim();
+                var email = resModalEmail.value.trim();
+                var date = resModalDate.value;
+                var time = resModalTime.value;
+                var guests = resModalGuests.value;
+                var requests = resModalRequests.value.trim();
+
+                if (currentUser) {
+                    if (!name) name = currentUser.user_metadata?.name || '';
+                    if (!phone) phone = currentUser.user_metadata?.phone || '';
+                    if (!email) email = currentUser.email || '';
+                }
+
+                if (!name || !phone || !date || !time) {
+                    alert('Please fill in all required fields (Name, Phone, Date, Time).');
+                    return;
+                }
+
+                resSubmitBtn.disabled = true;
+                resSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                var reservationData = {
+                    name: name,
+                    phone: phone,
+                    email: email || null,
+                    date: date,
+                    time: time,
+                    guests: guests,
+                    requests: requests || null,
+                    status: 'pending',
+                    created_at: new Date().toISOString()
+                };
+
+                try {
+                    if (!supabaseClient) {
+                        // Fallback: save locally
+                        saveReservationLocal(reservationData);
+                        resFormFields.style.display = 'none';
+                        resActions.style.display = 'none';
+                        resSuccess.classList.add('show');
+                        resSubmitBtn.disabled = false;
+                        resSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Reservation';
+                        return;
+                    }
+
+                    const { error } = await supabaseClient
+                        .from('reservations')
+                        .insert([reservationData]);
+
+                    if (error) {
+                        console.error('Supabase error:', error);
+                        if (error.code === '42501' || error.message.includes('permission denied')) {
+                            alert(
+                                '⚠️ RLS Policy Required\n\n' +
+                                'Please run this SQL in your Supabase SQL Editor:\n' +
+                                'CREATE POLICY "anon can insert reservations" ON reservations FOR INSERT TO anon WITH CHECK (true);\n\n' +
+                                'Your reservation has been saved locally in your browser as a backup.'
+                            );
+                            saveReservationLocal(reservationData);
+                        } else if (error.code === '42P01' || error.message.includes('relation "reservations" does not exist')) {
+                            alert(
+                                '⚠️ Table Not Found\n\n' +
+                                'The "reservations" table does not exist. Please create it first.\n\n' +
+                                'Your reservation has been saved locally in your browser.'
+                            );
+                            saveReservationLocal(reservationData);
+                        } else {
+                            alert('❌ Error: ' + (error.message || 'Unknown error') + '\n\nPlease try again.');
+                            saveReservationLocal(reservationData);
+                        }
+                        resFormFields.style.display = 'none';
+                        resActions.style.display = 'none';
+                        resSuccess.classList.add('show');
+                        resSubmitBtn.disabled = false;
+                        resSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Reservation';
+                        return;
+                    }
+
+                    console.log('✅ Reservation saved to Supabase');
+                    resFormFields.style.display = 'none';
+                    resActions.style.display = 'none';
+                    resSuccess.classList.add('show');
+
+                } catch (err) {
+                    console.error('Unexpected error:', err);
+                    alert('💥 Unexpected error. Please try again.');
+                    saveReservationLocal(reservationData);
+                    resFormFields.style.display = 'none';
+                    resActions.style.display = 'none';
+                    resSuccess.classList.add('show');
+                } finally {
+                    resSubmitBtn.disabled = false;
+                    resSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Reservation';
+                }
+            });
+
+            function saveReservationLocal(data) {
+                try {
+                    let local = JSON.parse(localStorage.getItem('kai_reservations_backup') || '[]');
+                    local.push({
+                        ...data,
+                        saved_locally: true,
+                        local_id: Date.now()
+                    });
+                    localStorage.setItem('kai_reservations_backup', JSON.stringify(local));
+                    console.log('💾 Reservation saved to localStorage');
+                } catch (e) {
+                    console.warn('Could not save to localStorage:', e);
+                }
+            }
+
+            // ---- WhatsApp Form Submission ----
+            waForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                var name = waName.value.trim();
+                var phone = waPhone.value.trim();
+                var email = waEmail.value.trim();
+                var date = waDate.value;
+                var time = waTime.value;
+                var guests = waGuests.value;
+                var requests = waRequests.value.trim();
+
+                if (!name || !phone || !date || !time) {
+                    alert('Please fill in all required fields (Name, Phone, Date, Time).');
+                    return;
+                }
+
+                var message = '🍽️ *Kai Country Resort – Table Booking Request*%0A%0A';
+                message += '📋 *Guest Details*%0A';
+                message += '• Name: ' + encodeURIComponent(name) + '%0A';
+                message += '• Phone: ' + encodeURIComponent(phone) + '%0A';
+                if (email) message += '• Email: ' + encodeURIComponent(email) + '%0A';
+                message += '%0A📅 *Booking Details*%0A';
+                message += '• Date: ' + encodeURIComponent(date) + '%0A';
+                message += '• Time: ' + encodeURIComponent(time) + '%0A';
+                message += '• Guests: ' + encodeURIComponent(guests) + '%0A';
+                if (requests) {
+                    message += '%0A📝 *Special Requests*%0A';
+                    message += encodeURIComponent(requests) + '%0A';
+                }
+                message += '%0A🙏 Please confirm availability for this booking. Thank you!';
+
+                var url = 'https://wa.me/256764752911?text=' + message;
+                window.open(url, '_blank');
+                closeWhatsAppBookingModal();
+            });
+
+            // ============================================================
+            // HEADER BOOK BUTTON
+            // ============================================================
+            document.getElementById('headerBookBtn').addEventListener('click', function() {
+                window.openReservationModal();
+            });
+
+            // ============================================================
+            // AUTH BUTTON
+            // ============================================================
+            authBtn.addEventListener('click', function() {
+                if (currentUser) {
+                    handleLogout();
+                } else {
+                    openAuthModal('login');
+                }
+            });
+
+            authModalClose.addEventListener('click', closeAuthModal);
+            authModal.addEventListener('click', function(e) {
+                if (e.target === this) closeAuthModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && authModal.classList.contains('open')) {
+                    closeAuthModal();
+                }
+            });
+
+            authTabs.addEventListener('click', function(e) {
+                const btn = e.target.closest('button');
+                if (btn && btn.dataset.tab) {
+                    switchAuthTab(btn.dataset.tab);
+                }
+            });
+
+            switchToSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAuthTab('signup');
+            });
+
+            switchToLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAuthTab('login');
+            });
+
+            // ============================================================
+            // SCROLL REVEAL
+            // ============================================================
+            var revealElements = document.querySelectorAll('.reveal');
+            var revealObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            revealElements.forEach(function(el) {
+                revealObserver.observe(el);
+            });
+
+            // ============================================================
+            // BUTTON CLICK FEEDBACK
+            // ============================================================
+            document.querySelectorAll('.btn, .btn-booking, .slider-arrows, .theme-toggle, .modal-close, .auth-btn, .whatsapp-float')
+                .forEach(function(btn) {
+                    btn.addEventListener('mousedown', function() {
+                        this.style.transform = 'scale(0.95)';
+                    });
+                    btn.addEventListener('mouseup', function() {
+                        this.style.transform = '';
+                    });
+                    btn.addEventListener('mouseleave', function() {
+                        this.style.transform = '';
+                    });
+                    btn.addEventListener('touchstart', function() {
+                        this.style.transform = 'scale(0.95)';
+                    });
+                    btn.addEventListener('touchend', function() {
+                        this.style.transform = '';
+                    });
+                });
+
+            // ============================================================
+            // INIT
+            // ============================================================
+            checkSession().then(function() {
+                console.log('🍽️ Kai Country Resort — Restaurant (with Authentication & WhatsApp Booking)');
+                console.log('🔐 Email confirmation is REQUIRED before signing in.');
+                console.log('📝 Reservation forms auto-fill with user profile data.');
+                console.log('💬 WhatsApp booking form available under ambiance section.');
+                console.log('📦 Reservations saved to Supabase table: reservations (with localStorage fallback).');
+                console.log('📋 Header "Book Table" opens Supabase reservation modal.');
+                console.log('📋 Ambiance "Book a Table" opens WhatsApp booking form.');
+                console.log('✅ All booking buttons now work — functions are globally exposed.');
+                console.log('🍛 Updated Chef\'s Special to "Gnut Paste & Matooke" with image food (1).webp');
+                console.log('🎨 Applied glassmorphism amenities design with food_6.webp background.');
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

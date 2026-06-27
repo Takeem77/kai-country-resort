@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kai Country Resort — Terms of Service</title>
+
+    <!-- ====== Fonts ====== -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- ====== Font Awesome ====== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ============================================================
+           CSS VARIABLES – Green & Gold Theme
+           ============================================================ */
+        :root {
+            --bg-body: #e8dfd4;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --bg-section-alt: rgba(220, 210, 195, 0.3);
+            --text-primary: #000000;
+            --text-secondary: #1a1a1a;
+            --text-muted: rgba(0, 0, 0, 0.65);
+            --text-inverse: #ffffff;
+            --border-color: rgba(46, 125, 50, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.06);
+            --gold: #2E7D32;
+            --gold-dark: #1B5E20;
+            --gold-accent: #b8955a;
+            --gold-accent-dark: #a07d4a;
+            --whatsapp: #25D366;
+            --nav-bg: rgba(232, 223, 212, 0.92);
+            --footer-bg: #dcd0c2;
+            --hero-overlay: rgba(0, 0, 0, 0.35);
+            --badge-bg: rgba(46, 125, 50, 0.15);
+            --input-bg: rgba(255, 255, 255, 0.8);
+            --input-border: rgba(46, 125, 50, 0.15);
+            --input-text: #000000;
+            --input-placeholder: rgba(0, 0, 0, 0.4);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --stat-bg: rgba(255, 255, 255, 0.7);
+            --feature-bg: rgba(255, 255, 255, 0.55);
+            --location-bg: rgba(255, 255, 255, 0.55);
+            --fw-body: 500;
+            --fw-heading: 700;
+            --fw-sub: 600;
+            --fs-base: 1.1rem;
+            --fs-lg: 1.3rem;
+            --fs-xl: 3.2rem;
+            --fs-2xl: 4.8rem;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f1a24;
+            --bg-card: rgba(15, 26, 36, 0.5);
+            --bg-section-alt: rgba(26, 47, 64, 0.5);
+            --text-primary: #f5efe6;
+            --text-secondary: rgba(245, 239, 230, 0.9);
+            --text-muted: rgba(245, 239, 230, 0.65);
+            --text-inverse: #0f1a24;
+            --border-color: rgba(76, 175, 80, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --gold: #4CAF50;
+            --gold-dark: #2E7D32;
+            --gold-accent: #c9a96e;
+            --gold-accent-dark: #b8955a;
+            --whatsapp: #25D366;
+            --nav-bg: rgba(15, 26, 36, 0.92);
+            --footer-bg: rgba(10, 18, 28, 0.95);
+            --hero-overlay: rgba(15, 26, 36, 0.6);
+            --badge-bg: rgba(76, 175, 80, 0.15);
+            --input-bg: rgba(255, 255, 255, 0.08);
+            --input-border: rgba(76, 175, 80, 0.2);
+            --input-text: #f5efe6;
+            --input-placeholder: rgba(245, 239, 230, 0.4);
+            --card-bg: rgba(15, 26, 36, 0.5);
+            --stat-bg: rgba(15, 26, 36, 0.65);
+            --feature-bg: rgba(15, 26, 36, 0.4);
+            --location-bg: rgba(15, 26, 36, 0.4);
+            --fw-body: 300;
+            --fw-heading: 700;
+            --fw-sub: 400;
+            --fs-base: 1rem;
+            --fs-lg: 1.2rem;
+            --fs-xl: 2.8rem;
+            --fs-2xl: 4rem;
+        }
+
+        /* ============================================================
+           SHARP EDGES
+           ============================================================ */
+        * {
+            border-radius: 0 !important;
+        }
+
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+            font-weight: var(--fw-body);
+            font-size: var(--fs-base);
+        }
+
+        body {
+            opacity: 0;
+            animation: pageFadeIn 1s ease forwards;
+        }
+        @keyframes pageFadeIn {
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+        .section-alt {
+            background: var(--bg-section-alt);
+            backdrop-filter: blur(4px);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: var(--badge-bg);
+            padding: 4px 16px;
+            margin-bottom: 12px;
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: var(--fs-xl);
+            font-weight: var(--fw-heading);
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+        .section-header p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: var(--fs-lg);
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 16px 40px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(46, 125, 50, 0.3);
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--text-inverse);
+            border: 2px solid var(--gold);
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 30px rgba(184, 149, 90, 0.25);
+        }
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+        }
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.3);
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== Header ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+        .site-header.scrolled {
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px var(--shadow-color);
+            padding: 10px 0;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: var(--fw-heading);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        [data-theme="dark"] .logo a {
+            color: #f5efe6;
+        }
+        .logo a .logo-wrapper {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .logo a img {
+            height: 40px;
+            width: auto;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .logo-text span {
+            color: var(--gold);
+            transition: color 0.3s ease;
+        }
+        .logo-text .tagline {
+            font-size: 0.55rem;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+        .main-nav ul {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .main-nav a {
+            color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+        }
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--text-primary);
+        }
+        [data-theme="dark"] .main-nav a {
+            color: rgba(245, 239, 230, 0.8);
+            font-weight: 400;
+        }
+        [data-theme="dark"] .main-nav a:hover,
+        [data-theme="dark"] .main-nav a.active {
+            color: #f5efe6;
+        }
+        .main-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            transition: background 0.3s ease;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        [data-theme="dark"] .theme-toggle {
+            color: #f5efe6;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+        }
+        .theme-toggle .fa-moon { display: inline; }
+        .theme-toggle .fa-sun { display: none; }
+        [data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+        [data-theme="dark"] .theme-toggle .fa-sun { display: inline; }
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 28px;
+            height: 2.5px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        [data-theme="dark"] .nav-toggle span {
+            background: #f5efe6;
+        }
+
+        /* ===== Hero ===== */
+        .page-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 140px 0 60px;
+            overflow: hidden;
+            background: linear-gradient(var(--hero-overlay), var(--hero-overlay)), url('assets/kai aerial view.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            transition: background 0.4s ease;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(46, 125, 50, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .page-hero .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            animation: fadeUp 1.2s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-hero .section-tag {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--gold);
+            border: none;
+        }
+        .page-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: var(--fs-2xl);
+            font-weight: var(--fw-heading);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: #ffffff;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+        }
+        .page-hero h1 .highlight {
+            color: var(--gold);
+            font-style: italic;
+        }
+        .page-hero p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 1.2rem;
+            opacity: 0.92;
+            max-width: 540px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        [data-theme="dark"] .page-hero p {
+            font-weight: 300;
+        }
+
+        /* ===== Terms Content ===== */
+        .terms-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            padding: 48px 56px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+        }
+        .terms-content:hover {
+            border-color: var(--gold-accent);
+        }
+        .terms-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: var(--fw-heading);
+            color: var(--text-primary);
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+        .terms-content h2:first-of-type {
+            margin-top: 0;
+        }
+        .terms-content p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        [data-theme="dark"] .terms-content p {
+            font-weight: 300;
+        }
+        .terms-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+        }
+        .terms-content ul li {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            padding: 4px 0 4px 28px;
+            position: relative;
+        }
+        [data-theme="dark"] .terms-content ul li {
+            font-weight: 300;
+        }
+        .terms-content ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--gold-accent);
+            position: absolute;
+            left: 0;
+            top: 4px;
+        }
+        .terms-content .last-updated {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            opacity: 0.7;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        [data-theme="dark"] .terms-content .last-updated {
+            font-weight: 300;
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            background: var(--footer-bg);
+            backdrop-filter: blur(4px);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand .logo a {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        [data-theme="dark"] .footer-brand .logo a {
+            color: #f5efe6;
+        }
+        .footer-brand .logo a .logo-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer-brand .logo a img {
+            height: 36px;
+            width: auto;
+        }
+        .footer-brand p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 1rem;
+            margin: 16px 0 20px;
+            max-width: 300px;
+            color: var(--text-muted);
+        }
+        [data-theme="dark"] .footer-brand p {
+            font-weight: 300;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 14px;
+        }
+        .footer-socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        .footer-socials a:hover {
+            background: var(--gold-accent);
+            color: var(--text-inverse);
+            transform: scale(1.1) rotate(8deg);
+        }
+        .footer-links h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: var(--fw-heading);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        .footer-links ul li a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        [data-theme="dark"] .footer-links ul li a {
+            font-weight: 300;
+        }
+        .footer-links ul li a:hover {
+            color: var(--gold-accent);
+            transform: translateX(4px);
+        }
+        .footer-contact p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        [data-theme="dark"] .footer-contact p {
+            font-weight: 300;
+        }
+        .footer-contact p i {
+            width: 20px;
+            color: var(--gold-accent);
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: var(--fw-sub);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        [data-theme="dark"] .footer-bottom {
+            font-weight: 300;
+        }
+        .footer-legal-links a {
+            margin-left: 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-legal-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* ===== Scroll Reveal ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            .page-hero h1 {
+                font-size: 3.2rem;
+            }
+            :root {
+                --fs-2xl: 3.6rem;
+                --fs-xl: 2.6rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .section {
+                padding: 56px 0;
+            }
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--nav-bg);
+                backdrop-filter: blur(12px);
+                padding: 80px 30px 30px;
+                transition: all 0.4s ease;
+                box-shadow: -8px 0 30px var(--shadow-color);
+            }
+            .main-nav.open {
+                right: 0;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .main-nav a {
+                font-size: 1.1rem;
+            }
+            .nav-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+            .nav-toggle.open span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+            .nav-toggle.open span:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-toggle.open span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+            .page-hero {
+                min-height: 30vh;
+                padding: 120px 0 40px;
+            }
+            .page-hero h1 {
+                font-size: 2.6rem;
+            }
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+            .terms-content {
+                padding: 28px 20px;
+            }
+            .terms-content h2 {
+                font-size: 1.5rem;
+            }
+            .terms-content p,
+            .terms-content ul li {
+                font-size: 0.95rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-legal-links a {
+                margin: 0 8px;
+            }
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            :root {
+                --fs-2xl: 2.4rem;
+                --fs-xl: 2rem;
+                --fs-lg: 1.1rem;
+            }
+            .logo a img {
+                height: 32px;
+            }
+            .logo-text {
+                font-size: 1rem;
+            }
+            .logo a .logo-wrapper {
+                padding: 3px;
+            }
+        }
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            .terms-content {
+                padding: 20px 16px;
+            }
+            .logo a img {
+                height: 28px;
+            }
+            .logo-text {
+                font-size: 0.85rem;
+            }
+            :root {
+                --fs-2xl: 1.8rem;
+                --fs-xl: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="home.html">
+                    <span class="logo-wrapper">
+                        <img src="assets/logo.webp" alt="Kai Country Resort Logo" />
+                    </span>
+                    <span class="logo-text">
+                        Kai Country Resort
+                        <span class="tagline">Kyenjojo, Uganda</span>
+                    </span>
+                </a>
+            </div>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="accommodation.html">Accommodation</a></li>
+                    <li><a href="restaurant.html">Restaurant</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="page-hero">
+        <div class="container hero-content">
+            <span class="section-tag">Legal</span>
+            <h1>Terms of <span class="highlight">Service</span></h1>
+            <p>Please read these terms and conditions carefully before using our services or making a reservation.</p>
+        </div>
+    </section>
+
+    <!-- ===== TERMS CONTENT ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="terms-content reveal">
+                <p class="last-updated">Last Updated: June 23, 2026</p>
+
+                <h2>1. Introduction</h2>
+                <p>Welcome to Kai Country Resort. These Terms of Service ("Terms") govern your use of our website, services, and facilities. By accessing our website or making a reservation, you agree to be bound by these Terms.</p>
+
+                <h2>2. Acceptance of Terms</h2>
+                <p>By using our website, making a reservation, or visiting our property, you acknowledge that you have read, understood, and agree to comply with these Terms. If you do not agree with any part of these Terms, please do not use our services.</p>
+
+                <h2>3. Reservations &amp; Payments</h2>
+                <ul>
+                    <li>All reservations are subject to availability and confirmation.</li>
+                    <li>Rates and fees are quoted in Uganda Shillings (UGX) and are subject to change without notice.</li>
+                    <li>Full payment is required upon check-in unless otherwise agreed in writing.</li>
+                    <li>Special offers and packages are subject to specific terms and conditions.</li>
+                    <li>We accept cash and mobile money payments (via WhatsApp).</li>
+                </ul>
+
+                <h2>4. Cancellation &amp; Refund Policy</h2>
+                <ul>
+                    <li>Cancellations made more than 48 hours before check-in will receive a full refund.</li>
+                    <li>Cancellations made within 48 hours of check-in are subject to a 50% cancellation fee.</li>
+                    <li>No-shows will be charged the full amount of the reservation.</li>
+                    <li>Early check-out may result in a reduced refund or no refund at the discretion of management.</li>
+                </ul>
+
+                <h2>5. Guest Conduct</h2>
+                <ul>
+                    <li>Guests are expected to behave in a respectful and courteous manner towards staff and other guests.</li>
+                    <li>Any damage to resort property will be charged to the guest's account.</li>
+                    <li>Smoking is prohibited in all indoor areas. Designated smoking areas are available outdoors.</li>
+                    <li>Pets are welcome but must be kept on a leash at all times and are not allowed in dining areas.</li>
+                </ul>
+
+                <h2>6. Liability &amp; Indemnification</h2>
+                <p>Kai Country Resort is not liable for any loss, injury, or damage to persons or property during your stay, except where such liability is imposed by law. Guests agree to indemnify and hold harmless Kai Country Resort, its owners, employees, and affiliates from any claims arising from their stay or use of our facilities.</p>
+
+                <h2>7. Intellectual Property</h2>
+                <p>All content on this website, including text, images, logos, and graphics, is the property of Kai Country Resort and is protected by copyright and intellectual property laws. Unauthorized use of any content is strictly prohibited.</p>
+
+                <h2>8. Privacy Policy</h2>
+                <p>Your privacy is important to us. Please refer to our Privacy Policy for details on how we collect, use, and protect your personal information. By using our services, you consent to the collection and use of your information as described in our Privacy Policy.</p>
+
+                <h2>9. Governing Law</h2>
+                <p>These Terms shall be governed by and construed in accordance with the laws of the Republic of Uganda. Any disputes arising from these Terms shall be subject to the exclusive jurisdiction of the courts of Uganda.</p>
+
+                <h2>10. Changes to Terms</h2>
+                <p>Kai Country Resort reserves the right to update or modify these Terms at any time without prior notice. Any changes will be effective immediately upon posting on this page. Your continued use of our services constitutes acceptance of the updated Terms.</p>
+
+                <h2>11. Contact Information</h2>
+                <p>If you have any questions about these Terms, please contact us:</p>
+                <ul>
+                    <li><i class="fas fa-phone" style="color: var(--gold-accent);"></i> <a href="tel:+256794716556" style="color: var(--gold-accent);">+256 794 716 556</a></li>
+                    <li><i class="fas fa-envelope" style="color: var(--gold-accent);"></i> info@kaicountryresort.com</li>
+                    <li><i class="fas fa-map-marker-alt" style="color: var(--gold-accent);"></i> Kampala–Fort Portal Road, Kyenjojo, Uganda</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <a href="home.html">
+                            <span class="logo-wrapper">
+                                <img src="assets/logo.webp" alt="Kai Country Resort Logo" />
+                            </span>
+                            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; display: inline-block; vertical-align: middle;">Kai Country Resort</span>
+                        </a>
+                    </div>
+                    <p>Your affordable getaway along the Kampala–Fort Portal Road. Comfort, warmth, and Ugandan hospitality.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="accommodation.html">Accommodation</a></li>
+                        <li><a href="restaurant.html">Restaurant</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="terms.html" class="active">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get in Touch</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Kampala–Fort Portal Road, Kyenjojo</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+256794716556">+256 794 716 556</a></p>
+                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/256794716556" target="_blank">WhatsApp Us</a></p>
+                    <p><i class="fas fa-envelope"></i> info@kaicountryresort.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kai Country Resort. All rights reserved.</p>
+                <p class="footer-legal-links">
+                    <a href="terms.html">Terms</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // Dark Mode
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            const themeKey = 'kai-resort-theme';
+            const savedTheme = localStorage.getItem(themeKey) || 'light';
+            html.setAttribute('data-theme', savedTheme);
+            themeToggle.addEventListener('click', function() {
+                const current = html.getAttribute('data-theme');
+                const next = current === 'light' ? 'dark' : 'light';
+                html.setAttribute('data-theme', next);
+                localStorage.setItem(themeKey, next);
+            });
+
+            // Mobile Nav
+            const navToggle = document.getElementById('navToggle');
+            const mainNav = document.getElementById('mainNav');
+            if (navToggle && mainNav) {
+                navToggle.addEventListener('click', function() {
+                    mainNav.classList.toggle('open');
+                    navToggle.classList.toggle('open');
+                });
+                mainNav.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        mainNav.classList.remove('open');
+                        navToggle.classList.remove('open');
+                    });
+                });
+            }
+
+            // Sticky Header
+            const header = document.getElementById('siteHeader');
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                if (currentScroll > 60) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Scroll Reveal
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Button click feedback
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    this.style.transform = '';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

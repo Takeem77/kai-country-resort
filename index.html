@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kai Country Resort — Loading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ============================================================
+           Reset & Base – Green & Gold Theme
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f1a24;
+            font-family: 'Cormorant Garamond', serif;
+            padding: 24px;
+            background-image: linear-gradient(rgba(15, 26, 36, 0.55), rgba(15, 26, 36, 0.75)),
+                url('assets/kai aerial view2.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* ============================================================
+           Loading Card – Glass Morphism with Floating Animation
+           ============================================================ */
+        .loading-card {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            background: rgba(15, 26, 36, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 56px 40px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow:
+                0 40px 80px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(46, 125, 50, 0.15) inset,
+                0 0 60px rgba(46, 125, 50, 0.05);
+            overflow: hidden;
+            border: 1px solid rgba(46, 125, 50, 0.06);
+            cursor: pointer;
+            min-height: 420px;
+            transition: padding 0.3s ease;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ---- Inner glow ring ---- */
+        .loading-card::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(46, 125, 50, 0.08);
+            pointer-events: none;
+        }
+
+        /* ---- Radial glow ---- */
+        .glow {
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(46, 125, 50, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ---- Texture overlay ---- */
+        .texture {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 30% 40%, rgba(46, 125, 50, 0.02) 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, rgba(184, 149, 90, 0.01) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           Content
+           ============================================================ */
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        /* ---- Logo Image with Rotating Ring & Blink Animation ---- */
+        .logo-wrapper {
+            position: relative;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(184, 149, 90, 0.10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Rotating Gold Ring */
+        .logo-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            padding: 4px;
+            background: conic-gradient(from 0deg,
+                    #2E7D32,
+                    #b8955a,
+                    #2E7D32,
+                    #b8955a,
+                    #2E7D32,
+                    #b8955a,
+                    #2E7D32);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: spin 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-wrapper img {
+            width: 80px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 0 30px rgba(184, 149, 90, 0.15));
+            position: relative;
+            z-index: 1;
+            transition: width 0.3s ease;
+        }
+
+        /* Slower Blink animation for the logo itself */
+        .logo-wrapper.blink {
+            animation: blink 0.6s ease;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+        }
+
+        /* ---- Decorative Divider ---- */
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(184, 149, 90, 0.6), transparent);
+            margin: 4px 0;
+        }
+
+        /* ---- "KAI COUNTRY RESORT" ---- */
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: clamp(2.4rem, 7vw, 4rem);
+            letter-spacing: 0.08em;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .title .green {
+            color: #2E7D32;
+            text-shadow: 0 0 40px rgba(46, 125, 50, 0.15);
+            font-size: 1.2em;
+        }
+
+        .title .gold {
+            color: #b8955a;
+            text-shadow: 0 0 40px rgba(184, 149, 90, 0.15);
+            font-size: 1.1em;
+        }
+
+        .title .sub {
+            display: block;
+            font-size: 0.45em;
+            letter-spacing: 0.25em;
+            margin-top: 4px;
+            opacity: 0.7;
+            color: #f5efe6;
+            font-weight: 300;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ============================================================
+           Responsive
+           ============================================================ */
+        @media (max-width: 600px) {
+            .loading-card {
+                padding: 40px 28px 40px;
+                max-width: 100%;
+                min-height: 340px;
+            }
+            .logo-wrapper img {
+                width: 64px;
+                padding: 6px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .loading-card {
+                padding: 32px 18px 32px;
+                min-height: 280px;
+            }
+            .logo-wrapper img {
+                width: 52px;
+                padding: 4px;
+            }
+            .title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .loading-card {
+                padding: 24px 12px 24px;
+                min-height: 240px;
+            }
+            .logo-wrapper img {
+                width: 40px;
+                padding: 3px;
+            }
+            .title {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-height: 500px) {
+            .loading-card {
+                padding: 24px 32px 24px;
+                min-height: auto;
+            }
+            .logo-wrapper img {
+                width: 48px;
+                padding: 4px;
+            }
+            .title {
+                font-size: 1.6rem;
+            }
+            .divider {
+                width: 40px;
+            }
+        }
+
+        @media (min-height: 900px) {
+            .loading-card {
+                padding: 72px 48px 56px;
+                min-height: 520px;
+            }
+            .logo-wrapper img {
+                width: 100px;
+                padding: 10px;
+            }
+            .title {
+                font-size: 4.2rem;
+            }
+            .divider {
+                width: 80px;
+            }
+        }
+
+        /* ============================================================
+           Accessibility – reduced motion
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .loading-card {
+                animation: none !important;
+            }
+            .glow {
+                animation: none !important;
+            }
+            .logo-wrapper.blink {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: scale(1) !important;
+            }
+            .logo-wrapper::before {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-card" id="loadingCard">
+
+        <!-- Glow & Texture -->
+        <div class="glow"></div>
+        <div class="texture"></div>
+
+        <!-- Content -->
+        <div class="content">
+
+            <!-- Logo Image with Rotating Ring -->
+            <div class="logo-wrapper" id="logoWrapper">
+                <img src="assets/logo.webp" alt="Kai Country Resort Logo" />
+            </div>
+
+            <!-- Decorative Divider -->
+            <div class="divider"></div>
+
+            <!-- Title -->
+            <h1 class="title">
+                <span class="green">KAI</span>
+                <span class="gold">COUNTRY</span>
+                <span class="sub">RESORT</span>
+            </h1>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    JavaScript – Logo blinks 3 times with balanced timing, then redirects to home.html
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            const logoWrapper = document.getElementById('logoWrapper');
+            let blinkCount = 0;
+            const MAX_BLINKS = 3;
+
+            function blinkLogo() {
+                if (blinkCount >= MAX_BLINKS) {
+                    window.location.href = 'home.html';
+                    return;
+                }
+
+                logoWrapper.classList.add('blink');
+
+                setTimeout(function() {
+                    logoWrapper.classList.remove('blink');
+                    blinkCount++;
+                    setTimeout(blinkLogo, 700);
+                }, 550);
+            }
+
+            setTimeout(blinkLogo, 600);
+
+            const card = document.getElementById('loadingCard');
+            card.addEventListener('click', function() {
+                window.location.href = 'home.html';
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
